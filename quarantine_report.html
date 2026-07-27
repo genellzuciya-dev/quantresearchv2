@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Quarantine</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Archivo:wght@600;700&display=swap" rel="stylesheet"><style>
+:root{--ink:#0e1116;--panel:#151a21;--panel2:#1b212b;--line:#28303c;--paper:#e8e6e0;
+--dim:#8b93a0;--faint:#5a6270;--win:#2fbf8f;--loss:#e4574f;--amber:#e5a83b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ink);color:var(--paper);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:15px;line-height:1.6}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px 80px}
+header{padding:44px 0 8px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+h1{font-family:Archivo,sans-serif;font-size:30px;margin:6px 0 2px}
+.subtitle{color:var(--dim);font-size:14px;margin-bottom:22px;max-width:60ch}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin:22px 0}
+.card-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.card-head h2{font-family:Archivo,sans-serif;font-size:22px}
+.range{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--faint)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.stat .label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.stat .big{font-family:Archivo,sans-serif;font-size:24px;font-weight:600;margin:2px 0}
+.stat .unit{font-size:12px;color:var(--faint);margin-left:4px;font-weight:400}
+.stat .sub{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--faint)}
+h3{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:14px 0 10px;font-weight:500}
+.note{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:12px 16px;font-size:13px;color:var(--dim);margin-top:16px}
+.note em{color:var(--paper);font-style:normal}
+.note code{font-family:'IBM Plex Mono',monospace;color:var(--paper)}
+.mono{font-family:'IBM Plex Mono',monospace}
+.dim{color:var(--dim)} .loss-t{color:var(--loss)} .amber-t{color:var(--amber)} .win-t{color:var(--win)}
+
+/* signature: the volume axis */
+.axis{position:relative;height:132px;margin:26px 0 4px}
+.lane{position:absolute;left:0;right:0;height:1px;background:var(--line);top:66px}
+.zone{position:absolute;top:22px;height:88px;border-radius:8px}
+.zone.stale{background:rgba(228,87,79,.07);border:1px solid rgba(228,87,79,.22)}
+.zone.split{background:rgba(229,168,59,.07);border:1px solid rgba(229,168,59,.22)}
+.zone span{position:absolute;top:-19px;left:0;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.zone.stale span{color:var(--loss)} .zone.split span{color:var(--amber)}
+.dot{position:absolute;top:60px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;cursor:default}
+.dot.flat{background:var(--loss);opacity:.62;top:calc(66px - 4.5px)}
+.dot.impossible{background:var(--amber);width:13px;height:13px;margin-left:-6.5px;top:calc(66px - 6.5px);box-shadow:0 0 0 3px rgba(229,168,59,.16)}
+.dot:hover{opacity:1;outline:1px solid var(--paper)}
+.ticks{position:relative;height:16px;margin-top:2px}
+.ticks span{position:absolute;transform:translateX(-50%);font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--faint)}
+.axlabel{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);text-align:center;margin-top:10px}
+
+table.tbl{border-collapse:separate;border-spacing:3px;width:100%}
+.tbl th{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);font-weight:500;padding:4px 8px;text-align:left}
+.tbl tbody th{color:var(--paper);font-size:13px}
+.tbl td{padding:8px 10px;border-radius:6px;background:var(--panel2);font-size:13px}
+.tbl thead td{background:none}
+
+.barrow{display:flex;align-items:center;gap:12px;margin:7px 0}
+.bt{width:56px;font-size:12px;color:var(--paper);flex:none}
+.btrack{flex:1;height:16px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.bfill{height:100%;background:var(--loss);opacity:.62;border-radius:4px}
+.bn{width:26px;text-align:right;font-size:12px;color:var(--dim);flex:none}
+
+table.yr{border-collapse:separate;border-spacing:3px}
+.yr th{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);font-weight:500;padding:4px 10px}
+.yr tbody th{color:var(--paper);text-align:right}
+.yr td{text-align:center;padding:9px 20px;border-radius:6px;font-size:13px}
+footer{margin-top:36px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--faint);text-align:center}
+@media(max-width:640px){.wrap{padding:0 16px 60px}h1{font-size:24px}.axis{height:150px}}
+</style></head><body><div class="wrap">
+
+<header>
+<div class="eyebrow">Data quality · gap study V2</div>
+<h1>Quarantine</h1>
+<div class="subtitle">73 rows removed from 3,156 candidate gap events. Not deleted — held with a reason, so any number that moves after cleaning can be traced back to what moved it.</div>
+</header>
+
+<div class="stats">
+<div class="stat"><div class="label">Rows quarantined</div><div class="big">73</div><div class="sub">of 3,156 candidates</div></div>
+<div class="stat"><div class="label">Removal rate</div><div class="big">2.31<span class="unit">%</span></div><div class="sub">bio 2.13% · AI 2.40%</div></div>
+<div class="stat"><div class="label">Stale prints</div><div class="big">69</div><div class="sub">close == open exactly</div></div>
+<div class="stat"><div class="label">Impossible moves</div><div class="big">4</div><div class="sub">intraday &ge; +100%</div></div>
+</div>
+
+<section class="card">
+<div class="card-head"><h2>Two failures, opposite ends of the volume scale</h2><span class="range">each dot is one removed row · log scale</span></div>
+<div class="axis">
+  <div class="zone stale" style="left:0%;width:53.5%"><span>stale prints — nobody traded</span></div>
+  <div class="zone split" style="left:76.9%;right:0"><span>split artifacts — impossible volume</span></div>
+  <div class="lane"></div>
+  <div class="dot flat ai" style="left:1.87%" title="PRSO · 2023-11-22 · 0.047x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:17.46%" title="PRSO · 2024-03-14 · 0.18x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:20.11%" title="POET · 2024-07-31 · 0.226x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:22.80%" title="PRSO · 2023-10-23 · 0.285x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:24.54%" title="QBTS · 2023-05-11 · 0.331x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:24.88%" title="ARBE · 2023-05-03 · 0.341x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:25.41%" title="MREO · 2023-12-21 · 0.357x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:25.48%" title="TSHA · 2025-10-15 · 0.359x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:26.97%" title="ARBE · 2025-02-26 · 0.408x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:27.71%" title="POET · 2024-01-09 · 0.435x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:29.67%" title="KSCP · 2023-08-11 · 0.515x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:30.26%" title="BBAI · 2023-12-21 · 0.542x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:30.54%" title="RLAY · 2024-08-15 · 0.555x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:30.75%" title="PRSO · 2024-09-16 · 0.565x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:31.31%" title="PRSO · 2023-04-26 · 0.593x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:31.39%" title="CABA · 2025-06-20 · 0.597x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:31.50%" title="AUR · 2025-01-17 · 0.603x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:31.77%" title="VERI · 2023-05-10 · 0.617x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:32.78%" title="GFAI · 2023-05-16 · 0.673x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:33.75%" title="CRBU · 2024-03-19 · 0.732x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:33.89%" title="KSCP · 2024-04-23 · 0.741x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:34.00%" title="MVIS · 2025-12-18 · 0.748x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:34.17%" title="CGEM · 2026-03-16 · 0.759x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:34.55%" title="AUR · 2023-03-22 · 0.784x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:34.91%" title="RXRX · 2024-12-24 · 0.809x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:35.01%" title="AUR · 2023-03-21 · 0.816x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:35.35%" title="VSTM · 2023-05-15 · 0.84x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:35.54%" title="BBAI · 2026-02-03 · 0.854x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:36.07%" title="PGEN · 2024-08-06 · 0.894x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:36.18%" title="MVIS · 2024-07-15 · 0.902x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:36.19%" title="CRBU · 2025-02-14 · 0.903x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:36.29%" title="AEVA · 2026-06-18 · 0.911x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:36.33%" title="ARBE · 2023-02-02 · 0.914x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:36.47%" title="PRSO · 2023-12-21 · 0.925x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:36.54%" title="VERI · 2026-03-25 · 0.931x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:36.82%" title="RGTI · 2023-12-26 · 0.953x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:36.92%" title="KSCP · 2024-07-29 · 0.962x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:36.95%" title="LAES · 2026-06-18 · 0.964x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:37.20%" title="CRBU · 2026-04-08 · 0.985x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:37.33%" title="RCKT · 2025-01-15 · 0.996x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:37.41%" title="KSCP · 2024-07-25 · 1.003x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:38.04%" title="PRSO · 2023-11-13 · 1.059x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:38.14%" title="PRSO · 2026-01-06 · 1.068x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:38.45%" title="MREO · 2025-12-19 · 1.097x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:38.60%" title="NNDM · 2023-08-07 · 1.111x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:39.05%" title="CRBU · 2024-05-03 · 1.155x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:39.07%" title="MVIS · 2026-04-24 · 1.157x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:39.22%" title="RXRX · 2026-04-08 · 1.172x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:39.25%" title="MVIS · 2025-11-19 · 1.175x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:39.33%" title="POET · 2024-02-23 · 1.183x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:39.81%" title="BBAI · 2023-11-09 · 1.233x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:39.90%" title="MVIS · 2026-06-03 · 1.243x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:40.39%" title="SOUN · 2026-06-15 · 1.297x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:40.52%" title="POET · 2024-06-20 · 1.311x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:40.79%" title="VERI · 2025-06-09 · 1.342x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:41.93%" title="KSCP · 2026-03-04 · 1.48x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:42.44%" title="MREO · 2023-04-13 · 1.547x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:42.57%" title="CRBU · 2025-05-29 · 1.564x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:42.58%" title="VERI · 2025-06-26 · 1.566x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:42.77%" title="ARBE · 2024-03-08 · 1.592x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:42.82%" title="CXAI · 2024-02-09 · 1.598x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:43.12%" title="AEVA · 2023-02-02 · 1.64x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:46.08%" title="AVXL · 2023-11-20 · 2.116x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:48.41%" title="PRSO · 2023-10-18 · 2.586x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:48.97%" title="RGTI · 2024-11-21 · 2.715x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:54.07%" title="QBTS · 2024-10-21 · 4.213x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:55.37%" title="MREO · 2023-06-06 · 4.709x rel vol · intraday +0.0%"></div><div class="dot flat ai" style="left:56.07%" title="CXAI · 2026-01-28 · 5.003x rel vol · intraday +0.0%"></div><div class="dot flat bio" style="left:64.37%" title="VERA · 2025-06-02 · 10.225x rel vol · intraday +0.0%"></div><div class="dot impossible ai" style="left:82.72%" title="QBTS · 2023-05-22 · 49.687x rel vol · intraday +102.4%"></div><div class="dot impossible bio" style="left:92.50%" title="VSTM · 2023-05-26 · 115.355x rel vol · intraday +102.0%"></div><div class="dot impossible ai" style="left:96.37%" title="GFAI · 2023-04-03 · 160.97x rel vol · intraday +134.1%"></div><div class="dot impossible ai" style="left:98.09%" title="CXAI · 2023-04-13 · 186.581x rel vol · intraday +159.3%"></div>
+</div>
+<div class="ticks"><span style="left:2.59%">0.05x</span><span style="left:29.33%">0.5x</span><span style="left:37.37%">1x</span><span style="left:50.13%">3x</span><span style="left:64.11%">10x</span><span style="left:82.80%">50x</span><span style="left:98.89%">200x</span></div>
+<div class="axlabel">relative volume (vol_x)</div>
+<div class="note">This is the reason both filters are needed. The two failure modes are not variations of one problem — they sit at <em>opposite extremes</em> of the same axis. 56 of the 69 stale prints fall below 1.5x relative volume, median 0.93x: thin days where the quoted close never moved off the open because almost nothing changed hands. All four impossible moves sit above 49x, up to 187x: reverse-split artifacts where the price series breaks and the volume series breaks with it. A single threshold catches neither.</div>
+</section>
+
+<section class="card">
+<div class="card-head"><h2>The four impossible rows</h2><span class="range">every one lands in spring 2023</span></div>
+<table class="tbl"><thead><tr><td></td><td>date</td><td class="mono dim">gap</td><td class="mono dim">intraday</td><td class="mono dim">rel vol</td></tr></thead>
+<tbody><tr><th>CXAI</th><td class="mono dim">2023-04-13</td><td class="mono">+71.9%</td><td class="mono loss-t">+159.3%</td><td class="mono amber-t">187x</td></tr><tr><th>GFAI</th><td class="mono dim">2023-04-03</td><td class="mono">+16.0%</td><td class="mono loss-t">+134.1%</td><td class="mono amber-t">161x</td></tr><tr><th>VSTM</th><td class="mono dim">2023-05-26</td><td class="mono">+11.1%</td><td class="mono loss-t">+102.0%</td><td class="mono amber-t">115x</td></tr><tr><th>QBTS</th><td class="mono dim">2023-05-22</td><td class="mono">+4.1%</td><td class="mono loss-t">+102.4%</td><td class="mono amber-t">50x</td></tr></tbody></table>
+<div class="note">A stock does not open up 72% and then add another 159% intraday on 187x normal volume. <em>CXAI, GFAI, QBTS and VSTM all reverse-split or restructured in this window</em> — the adjusted price series carries the ratio through as a single-day move. Four rows out of 3,156, and every one of them would have counted as a spectacular win.</div>
+</section>
+
+<section class="card">
+<div class="card-head"><h2>Repeat offenders</h2><span class="range">removed rows per ticker</span></div>
+<div class="barrow"><span class="bt mono">PRSO</span><div class="btrack"><div class="bfill" style="width:100%"></div></div><span class="bn mono">9</span></div><div class="barrow"><span class="bt mono">CRBU</span><div class="btrack"><div class="bfill" style="width:56%"></div></div><span class="bn mono">5</span></div><div class="barrow"><span class="bt mono">MVIS</span><div class="btrack"><div class="bfill" style="width:56%"></div></div><span class="bn mono">5</span></div><div class="barrow"><span class="bt mono">KSCP</span><div class="btrack"><div class="bfill" style="width:56%"></div></div><span class="bn mono">5</span></div><div class="barrow"><span class="bt mono">MREO</span><div class="btrack"><div class="bfill" style="width:44%"></div></div><span class="bn mono">4</span></div><div class="barrow"><span class="bt mono">VERI</span><div class="btrack"><div class="bfill" style="width:44%"></div></div><span class="bn mono">4</span></div><div class="barrow"><span class="bt mono">POET</span><div class="btrack"><div class="bfill" style="width:44%"></div></div><span class="bn mono">4</span></div><div class="barrow"><span class="bt mono">ARBE</span><div class="btrack"><div class="bfill" style="width:44%"></div></div><span class="bn mono">4</span></div>
+<div class="note">PRSO alone accounts for 9 of 73. Concentration like this is a liquidity signal, not a data-vendor bug: the same handful of names produce stale prints over and over because they genuinely do not trade some days. <em>Worth checking whether these names belong in the universe at all</em> — a stock that cannot fill an order is not a stock you can act on a gap alert for.</div>
+</section>
+
+<section class="card">
+<div class="card-head"><h2>When they happen</h2><span class="range">removed rows by year and basket</span></div>
+<table class="yr"><thead><tr><th></th><th>biotech</th><th>AI tech</th><th>total</th></tr></thead>
+<tbody><tr><th class="mono">2023</th><td class="mono" style="background:rgba(47,191,143,0.20)">6</td><td class="mono" style="background:rgba(47,191,143,0.51)">22</td><td class="mono dim">28</td></tr><tr><th class="mono">2024</th><td class="mono" style="background:rgba(47,191,143,0.18)">5</td><td class="mono" style="background:rgba(47,191,143,0.36)">14</td><td class="mono dim">19</td></tr><tr><th class="mono">2025</th><td class="mono" style="background:rgba(47,191,143,0.22)">7</td><td class="mono" style="background:rgba(47,191,143,0.20)">6</td><td class="mono dim">13</td></tr><tr><th class="mono">2026</th><td class="mono" style="background:rgba(47,191,143,0.14)">3</td><td class="mono" style="background:rgba(47,191,143,0.28)">10</td><td class="mono dim">13</td></tr></tbody></table>
+<div class="note">AI tech's removals cluster in 2023, when several of these names were freshly listed or freshly reverse-split. Biotech's are flat across all four years — a steady liquidity tax rather than an event. <em>Neither pattern is large enough to bias the tier gradient</em>, which is the reassuring part: 2.31% removed, and the published continuation curve held its shape.</div>
+</section>
+
+<footer>Gap study V2 · 2023-02-01 to 2026-07-22 · 45 names across two baskets</footer>
+</div></body></html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Study 02 — When a Stock Jumps, Does It Keep Going? | Nexus Lab Space</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>#nls-gap {
+  --bg:#060C08; --bg-lift:#0B140E; --lime:#B6FF4A; --lime-dim:#7EC431;
+  --cream:#F2EDDF; --muted:#8A8478; --faint:#5E5A52;
+  --border:rgba(182,255,74,0.18); --glow:rgba(182,255,74,0.07);
+  --t1:#2C6FB5; --t2:#3E8E7E; --t3:#159C3C; --t4:#E8600F; --t5:#C42B1C;
+  background:var(--bg); color:var(--cream); font-family:'Instrument Serif',Georgia,serif;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+#nls-gap *,#nls-gap *::before,#nls-gap *::after{box-sizing:border-box}
+#nls-gap .wrap{max-width:1080px;margin:0 auto;padding:0 2.5rem}
+#nls-gap .eyebrow{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--lime);display:block;margin-bottom:1.1rem}
+#nls-gap h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.6rem,6.2vw,5.4rem);
+  line-height:.96;letter-spacing:-.025em;color:var(--cream);margin:0 0 1.6rem;max-width:15ch}
+#nls-gap h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.7rem,3.4vw,2.7rem);
+  line-height:1.06;letter-spacing:-.02em;color:var(--cream);margin:0 0 1.5rem;max-width:22ch}
+#nls-gap h1 em,#nls-gap h2 em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--lime)}
+#nls-gap h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.15rem;color:var(--cream);
+  margin:2.4rem 0 .7rem;letter-spacing:-.01em}
+#nls-gap p{font-size:1.02rem;line-height:1.82;color:var(--muted);margin:0 0 1.15rem;max-width:60ch}
+#nls-gap p strong{color:var(--cream);font-weight:400}
+#nls-gap section{padding:6.5rem 0;border-top:1px solid var(--border)}
+#nls-gap .hero{padding:7rem 0 4.5rem;border-top:none;position:relative}
+#nls-gap .hero::before{content:"";position:absolute;inset:-30% 40% 30% -20%;
+  background:radial-gradient(closest-side,rgba(30,60,35,.55),transparent 70%);pointer-events:none}
+#nls-gap .hero .wrap{position:relative}
+#nls-gap .deck{font-size:1.16rem;line-height:1.7;color:var(--muted);max-width:52ch;margin-bottom:2.6rem}
+#nls-gap .meta{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--faint);display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+#nls-gap .skills-strip{display:grid;grid-template-columns:11rem 1fr;gap:1rem 2rem;align-items:baseline;margin:1.8rem 0 0}
+#nls-gap .skills-strip dt{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--lime)}
+#nls-gap .skills-strip dd{margin:0;font-size:1.08rem;color:var(--cream);line-height:1.55}
+#nls-gap .skills-strip .sep{color:var(--lime);padding:0 .55rem}
+#nls-gap .fig{margin:2.6rem 0 1rem;background:var(--bg-lift);border:1px solid var(--border);
+  border-radius:14px;padding:1.6rem 1.4rem 1rem}
+#nls-gap .fig figcaption{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--faint);margin-bottom:1.2rem}
+#nls-gap .pull{border-left:2px solid var(--lime);padding:.3rem 0 .3rem 1.4rem;margin:2.2rem 0;
+  font-size:1.3rem;line-height:1.5;color:var(--cream);max-width:44ch;font-style:italic}
+#nls-gap .glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;margin-top:2rem}
+#nls-gap .gterm{background:var(--bg-lift);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem}
+#nls-gap .gterm dt{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--lime);margin-bottom:.45rem}
+#nls-gap .gterm dd{margin:0;font-size:.97rem;line-height:1.6;color:var(--muted)}
+#nls-gap .num{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--lime);display:block;margin-bottom:1rem}
+#nls-gap .threads{list-style:none;padding:0;margin:2rem 0 0}
+#nls-gap .threads li{border-top:1px solid rgba(182,255,74,.09);padding:1.4rem 0}
+#nls-gap .threads b{display:block;font-family:'Syne',sans-serif;font-weight:700;color:var(--cream);
+  font-size:1.05rem;margin-bottom:.35rem}
+#nls-gap .threads span{color:var(--muted);font-size:.97rem;line-height:1.7}
+#nls-gap footer{padding:4rem 0 6rem;border-top:1px solid var(--border);
+  font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--faint);text-align:center}
+@media(max-width:760px){#nls-gap .wrap{padding:0 1.4rem}#nls-gap section{padding:4.2rem 0}
+  #nls-gap .skills-strip{grid-template-columns:1fr;gap:.3rem}}</style></head>
+<body><div id="nls-gap">
+
+<div class="hero"><div class="wrap">
+<span class="eyebrow">Field Study 02 &nbsp;&middot;&nbsp; 2026.07.26</span>
+<h1>The crowd is the <em>whole signal</em>.</h1>
+<div class="deck">A stock opens way up. Does it keep climbing, or give it back? I measured 3,083 of these across 45 companies. The answer turned out to depend on one thing only &mdash; and then I spent a day trying to prove that wrong, and failed.</div>
+<div class="meta"><span>3,083 jumps</span><span>45 companies</span><span>2 industries</span><span>3.5 years</span></div>
+<dl class="skills-strip">
+<dt>Instruments</dt><dd>Python<span class="sep">/</span>pandas<span class="sep">/</span>statsmodels<span class="sep">/</span>hmmlearn<span class="sep">/</span>vectorbt</dd>
+<dt>Methods</dt><dd>Hidden Markov models<span class="sep">/</span>confidence intervals<span class="sep">/</span>statistical power<span class="sep">/</span>data quarantine</dd>
+</dl>
+</div></div>
+
+<section><div class="wrap">
+<span class="num">01 / The Question</span>
+<h2>Some mornings a stock opens way above where it closed.</h2>
+<p>Usually because something happened overnight &mdash; a drug trial worked, a contract landed, a rumor spread. Traders call the gap between yesterday's close and today's open exactly that: a <strong>gap</strong>. The question every trader faces at 9:30am is simple to ask and hard to answer: <em>is it too late to get in?</em></p>
+<p>So I asked it as a measurement instead of an opinion. Take every day a stock opened at least 3% higher than it closed. Check whether it ended the day above where it opened. Call that "kept going." Then look for anything that predicts it.</p>
+<p>I ran this on two industries that have nothing to do with each other: small biotech companies, and small AI and quantum-computing companies. Different businesses, different news, different investors. If something showed up in both, it probably wasn't a coincidence.</p>
+</div></section>
+
+<section><div class="wrap">
+<span class="num">02 / The Finding</span>
+<h2>How many people showed up. That's it.</h2>
+<p>Every stock has a normal amount of daily trading. Some days almost nobody trades it; some days there's a stampede. I measured each jump day against that stock's own recent average &mdash; call it <strong>how busy the day was</strong>.</p>
+<p>Sort the jumps by busyness and the result is almost embarrassingly clean:</p>
+
+<figure class="fig"><figcaption>Biotech &mdash; 965 jump days across 24 companies</figcaption>
+<svg viewBox="0 0 740 330" width="100%" role="img" style="display:block"><line x1="52" x2="722" y1="256.0" y2="256.0" stroke="rgba(182,255,74,0.10)"/><text x="43" y="260.0" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">0%</text><line x1="52" x2="722" y1="198.5" y2="198.5" stroke="rgba(182,255,74,0.10)"/><text x="43" y="202.5" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">20%</text><line x1="52" x2="722" y1="141.0" y2="141.0" stroke="rgba(182,255,74,0.10)"/><text x="43" y="145.0" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">40%</text><line x1="52" x2="722" y1="83.5" y2="83.5" stroke="rgba(182,255,74,0.10)"/><text x="43" y="87.5" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">60%</text><line x1="52" x2="722" y1="26.0" y2="26.0" stroke="rgba(182,255,74,0.10)"/><text x="43" y="30.0" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">80%</text><line x1="52" x2="722" y1="142.2" y2="142.2" stroke="#8A8478" stroke-dasharray="3 5"/><text x="722" y="134.2" fill="#8A8478" font-size="10" text-anchor="end" font-family="Space Mono">TYPICAL DAY 39.6%</text><rect x="81.5" y="168.0" width="75.0" height="88.0" fill="#2C6FB5" rx="3" opacity=".88"/><line x1="119.0" x2="119.0" y1="178.4" y2="157.1" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="114.0" x2="124.0" y1="178.4" y2="178.4" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="114.0" x2="124.0" y1="157.1" y2="157.1" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><text x="119.0" y="148.1" fill="#F2EDDF" font-size="15" text-anchor="middle" font-family="Syne" font-weight="700">31%</text><text x="119.0" y="275.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">quiet day</text><text x="119.0" y="290.0" fill="#5E5A52" font-size="9.5" text-anchor="middle" font-family="Space Mono"><1.5x · 599 days</text><rect x="215.5" y="124.3" width="75.0" height="131.7" fill="#3E8E7E" rx="3" opacity=".88"/><line x1="253.0" x2="253.0" y1="147.0" y2="100.8" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="248.0" x2="258.0" y1="147.0" y2="147.0" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="248.0" x2="258.0" y1="100.8" y2="100.8" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><text x="253.0" y="91.8" fill="#F2EDDF" font-size="15" text-anchor="middle" font-family="Syne" font-weight="700">46%</text><text x="253.0" y="275.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">a bit busy</text><text x="253.0" y="290.0" fill="#5E5A52" font-size="9.5" text-anchor="middle" font-family="Space Mono">1.5-2x · 144 days</text><rect x="349.5" y="110.8" width="75.0" height="145.2" fill="#159C3C" rx="3" opacity=".88"/><line x1="387.0" x2="387.0" y1="138.4" y2="83.5" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="382.0" x2="392.0" y1="138.4" y2="138.4" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="382.0" x2="392.0" y1="83.5" y2="83.5" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><text x="387.0" y="74.5" fill="#F2EDDF" font-size="15" text-anchor="middle" font-family="Syne" font-weight="700">50%</text><text x="387.0" y="275.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">busy</text><text x="387.0" y="290.0" fill="#5E5A52" font-size="9.5" text-anchor="middle" font-family="Space Mono">2-3x · 101 days</text><rect x="483.5" y="58.2" width="75.0" height="197.8" fill="#E8600F" rx="3" opacity=".88"/><line x1="521.0" x2="521.0" y1="93.3" y2="29.5" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="516.0" x2="526.0" y1="93.3" y2="93.3" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="516.0" x2="526.0" y1="29.5" y2="29.5" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><text x="521.0" y="20.5" fill="#F2EDDF" font-size="15" text-anchor="middle" font-family="Syne" font-weight="700">69%</text><text x="521.0" y="275.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">very busy</text><text x="521.0" y="290.0" fill="#5E5A52" font-size="9.5" text-anchor="middle" font-family="Space Mono">3-5x · 64 days</text><rect x="617.5" y="64.2" width="75.0" height="191.8" fill="#C42B1C" rx="3" opacity=".88"/><line x1="655.0" x2="655.0" y1="101.6" y2="33.2" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="650.0" x2="660.0" y1="101.6" y2="101.6" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="650.0" x2="660.0" y1="33.2" y2="33.2" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><text x="655.0" y="24.2" fill="#F2EDDF" font-size="15" text-anchor="middle" font-family="Syne" font-weight="700">67%</text><text x="655.0" y="275.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">frantic</text><text x="655.0" y="290.0" fill="#5E5A52" font-size="9.5" text-anchor="middle" font-family="Space Mono">5x+ · 57 days</text><text x="52" y="322" fill="#5E5A52" font-size="9.5" font-family="Space Mono">HOW BUSY THE DAY WAS &#8594;</text></svg></figure>
+
+<p>On the quietest days, the stock kept climbing about <strong>31%</strong> of the time. On the most frantic, about <strong>67%</strong>. That's a swing of roughly 36 points, driven by nothing but how many people were in the room.</p>
+<p>The thin white line on each bar is honesty about sample size &mdash; it shows the range the true number could plausibly sit in. Notice the last two bars: their ranges overlap heavily. Which means the climb is real, but it <em>flattens out</em> near the top rather than continuing forever. Beyond "very busy," more busy doesn't buy you more.</p>
+
+<figure class="fig"><figcaption>AI &amp; quantum &mdash; 2118 jump days across 21 companies</figcaption>
+<svg viewBox="0 0 740 330" width="100%" role="img" style="display:block"><line x1="52" x2="722" y1="256.0" y2="256.0" stroke="rgba(182,255,74,0.10)"/><text x="43" y="260.0" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">0%</text><line x1="52" x2="722" y1="198.5" y2="198.5" stroke="rgba(182,255,74,0.10)"/><text x="43" y="202.5" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">20%</text><line x1="52" x2="722" y1="141.0" y2="141.0" stroke="rgba(182,255,74,0.10)"/><text x="43" y="145.0" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">40%</text><line x1="52" x2="722" y1="83.5" y2="83.5" stroke="rgba(182,255,74,0.10)"/><text x="43" y="87.5" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">60%</text><line x1="52" x2="722" y1="26.0" y2="26.0" stroke="rgba(182,255,74,0.10)"/><text x="43" y="30.0" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">80%</text><line x1="52" x2="722" y1="143.0" y2="143.0" stroke="#8A8478" stroke-dasharray="3 5"/><text x="722" y="135.0" fill="#8A8478" font-size="10" text-anchor="end" font-family="Space Mono">TYPICAL DAY 39.3%</text><rect x="81.5" y="171.8" width="75.0" height="84.2" fill="#2C6FB5" rx="3" opacity=".88"/><line x1="119.0" x2="119.0" y1="178.4" y2="164.6" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="114.0" x2="124.0" y1="178.4" y2="178.4" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="114.0" x2="124.0" y1="164.6" y2="164.6" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><text x="119.0" y="155.6" fill="#F2EDDF" font-size="15" text-anchor="middle" font-family="Syne" font-weight="700">29%</text><text x="119.0" y="275.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">quiet day</text><text x="119.0" y="290.0" fill="#5E5A52" font-size="9.5" text-anchor="middle" font-family="Space Mono"><1.5x · 1350 days</text><rect x="215.5" y="116.3" width="75.0" height="139.7" fill="#3E8E7E" rx="3" opacity=".88"/><line x1="253.0" x2="253.0" y1="134.4" y2="98.5" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="248.0" x2="258.0" y1="134.4" y2="134.4" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="248.0" x2="258.0" y1="98.5" y2="98.5" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><text x="253.0" y="89.5" fill="#F2EDDF" font-size="15" text-anchor="middle" font-family="Syne" font-weight="700">49%</text><text x="253.0" y="275.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">a bit busy</text><text x="253.0" y="290.0" fill="#5E5A52" font-size="9.5" text-anchor="middle" font-family="Space Mono">1.5-2x · 243 days</text><rect x="349.5" y="94.1" width="75.0" height="161.9" fill="#159C3C" rx="3" opacity=".88"/><line x1="387.0" x2="387.0" y1="113.4" y2="75.7" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="382.0" x2="392.0" y1="113.4" y2="113.4" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="382.0" x2="392.0" y1="75.7" y2="75.7" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><text x="387.0" y="66.7" fill="#F2EDDF" font-size="15" text-anchor="middle" font-family="Syne" font-weight="700">56%</text><text x="387.0" y="275.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">busy</text><text x="387.0" y="290.0" fill="#5E5A52" font-size="9.5" text-anchor="middle" font-family="Space Mono">2-3x · 215 days</text><rect x="483.5" y="84.9" width="75.0" height="171.1" fill="#E8600F" rx="3" opacity=".88"/><line x1="521.0" x2="521.0" y1="108.2" y2="63.4" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="516.0" x2="526.0" y1="108.2" y2="108.2" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="516.0" x2="526.0" y1="63.4" y2="63.4" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><text x="521.0" y="54.4" fill="#F2EDDF" font-size="15" text-anchor="middle" font-family="Syne" font-weight="700">60%</text><text x="521.0" y="275.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">very busy</text><text x="521.0" y="290.0" fill="#5E5A52" font-size="9.5" text-anchor="middle" font-family="Space Mono">3-5x · 148 days</text><rect x="617.5" y="60.8" width="75.0" height="195.2" fill="#C42B1C" rx="3" opacity=".88"/><line x1="655.0" x2="655.0" y1="82.3" y2="41.5" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="650.0" x2="660.0" y1="82.3" y2="82.3" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><line x1="650.0" x2="660.0" y1="41.5" y2="41.5" stroke="#F2EDDF" stroke-width="1.5" opacity=".55"/><text x="655.0" y="32.5" fill="#F2EDDF" font-size="15" text-anchor="middle" font-family="Syne" font-weight="700">68%</text><text x="655.0" y="275.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">frantic</text><text x="655.0" y="290.0" fill="#5E5A52" font-size="9.5" text-anchor="middle" font-family="Space Mono">5x+ · 162 days</text><text x="52" y="322" fill="#5E5A52" font-size="9.5" font-family="Space Mono">HOW BUSY THE DAY WAS &#8594;</text></svg></figure>
+
+<p class="pull">Two industries with no overlap in companies, news, or business model produced nearly the same curve.</p>
+<p>That's the part worth caring about. If only biotech had shown this, it might be a quirk of how drug news travels. Showing up twice, independently, means it's probably something about crowds and small companies in general.</p>
+</div></section>
+
+<section><div class="wrap">
+<span class="num">03 / Trying To Break It</span>
+<h2>Does the mood of the market change the answer?</h2>
+<p>Here's the obvious objection. Markets go through stretches &mdash; sleepy months, wild months. Maybe this whole pattern is really just "2023 was crazy," dressed up as a finding.</p>
+<p>To test that I needed to label every day as calm or jumpy. But I didn't want to draw those lines myself, because I'd unconsciously draw them where they'd flatter the result. So I used a <strong>hidden Markov model</strong> &mdash; which sounds intimidating and isn't.</p>
+<p>Imagine watching someone's mood through a wall. You can't see them, but you can hear how loudly they're moving around. Over weeks you'd notice the noise comes in stretches: quiet stretches and loud stretches, each lasting a while before flipping. A hidden Markov model does that arithmetic. It finds the stretches on its own, from the data, with nobody telling it where to put the boundaries.</p>
+<p>One rule mattered more than any other: <strong>no peeking</strong>. It's very easy to build a model that labels last March using what happened in April, then congratulate yourself on how well it works. Every label here was computed using only what was knowable on that day.</p>
+<p>Then I split all 2,977 labeled jump days by mood and drew both curves on the same axis:</p>
+
+<figure class="fig"><figcaption>Same measurement, split by market mood</figcaption>
+<svg viewBox="0 0 740 310" width="100%" role="img" style="display:block"><line x1="52" x2="722" y1="244.0" y2="244.0" stroke="rgba(182,255,74,0.10)"/><text x="43" y="248.0" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">20%</text><line x1="52" x2="722" y1="174.0" y2="174.0" stroke="rgba(182,255,74,0.10)"/><text x="43" y="178.0" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">40%</text><line x1="52" x2="722" y1="104.0" y2="104.0" stroke="rgba(182,255,74,0.10)"/><text x="43" y="108.0" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">60%</text><line x1="52" x2="722" y1="34.0" y2="34.0" stroke="rgba(182,255,74,0.10)"/><text x="43" y="38.0" fill="#5E5A52" font-size="10" text-anchor="end" font-family="Space Mono">80%</text><polyline points="119.0,209.0 253.0,154.0 387.0,124.3 521.0,86.5 655.0,76.0" fill="none" stroke="#F2EDDF" stroke-width="2.5" opacity=".92"/><circle cx="119.0" cy="209.0" r="5" fill="#F2EDDF"/><circle cx="253.0" cy="154.0" r="5" fill="#F2EDDF"/><circle cx="387.0" cy="124.3" r="5" fill="#F2EDDF"/><circle cx="521.0" cy="86.5" r="5" fill="#F2EDDF"/><circle cx="655.0" cy="76.0" r="5" fill="#F2EDDF"/><polyline points="119.0,208.3 253.0,139.0 387.0,130.6 521.0,104.7 655.0,69.7" fill="none" stroke="#B6FF4A" stroke-width="2.5" opacity=".92"/><circle cx="119.0" cy="208.3" r="5" fill="#B6FF4A"/><circle cx="253.0" cy="139.0" r="5" fill="#B6FF4A"/><circle cx="387.0" cy="130.6" r="5" fill="#B6FF4A"/><circle cx="521.0" cy="104.7" r="5" fill="#B6FF4A"/><circle cx="655.0" cy="69.7" r="5" fill="#B6FF4A"/><line x1="52" x2="68" y1="20" y2="20" stroke="#F2EDDF" stroke-width="2.5"/><text x="74" y="24" fill="#8A8478" font-size="10" font-family="Space Mono">CALM STRETCHES</text><line x1="232" x2="248" y1="20" y2="20" stroke="#B6FF4A" stroke-width="2.5"/><text x="254" y="24" fill="#8A8478" font-size="10" font-family="Space Mono">JUMPY STRETCHES</text><text x="119.0" y="264.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">quiet day</text><text x="253.0" y="264.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">a bit busy</text><text x="387.0" y="264.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">busy</text><text x="521.0" y="264.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">very busy</text><text x="655.0" y="264.0" fill="#F2EDDF" font-size="11" text-anchor="middle" font-family="Space Mono">frantic</text></svg></figure>
+
+<p>They sit on top of each other. Calm stretches: <strong>39.4%</strong>. Jumpy stretches: <strong>39.8%</strong>. A gap of four-tenths of one percentage point.</p>
+<p>Before running it I worked out how big a difference this test could have caught: about 5 points. So this isn't "we couldn't tell" &mdash; it's a real answer. <em>Market mood does not change whether a jump keeps going.</em></p>
+<p>It does change how <em>often</em> jumps happen &mdash; slightly more per day during jumpy stretches. But once one shows up, the mood tells you nothing about what it'll do.</p>
+<p class="pull">I built the tool specifically to find a flaw, and it reported back that there wasn't one. That's the most useful thing that happened all day.</p>
+</div></section>
+
+<section><div class="wrap">
+<span class="num">04 / The Broken Rows</span>
+<h2>73 rows that were lying.</h2>
+<p>Free market data has bad rows in it, and bad rows do not announce themselves. In the earlier version of this study I found corrupted prices <em>after</em> writing the conclusions, and had to throw out an entire industry. So this time the cleaning came first.</p>
+<p>Two kinds of nonsense turned up, and they were opposites.</p>
+<h3>Frozen prices</h3>
+<p>69 days where the stock's closing price was <em>exactly</em> the same as its opening price, to the penny. On a stock that supposedly jumped that morning, that's not calm &mdash; it's a stock nobody traded. Almost all of these had below-average volume. The price didn't hold steady; the price simply never updated.</p>
+<h3>Impossible days</h3>
+<p>4 days where a stock apparently doubled or tripled <em>after</em> opening, on 50 to 187 times its normal trading volume. Nothing like that happens. These are bookkeeping artifacts &mdash; when a company reshuffles its shares, the historical price series can carry the ratio through as one enormous fake move.</p>
+<p>Every one of those 4 would have counted as a spectacular winner. All four sat in the same six weeks of spring 2023.</p>
+<p>They add up to 2.3% of the data. I didn't delete them &mdash; they're filed with a note saying why each one went, so if a number ever shifts after cleaning, I can point to exactly what shifted it.</p>
+</div></section>
+
+<section><div class="wrap">
+<span class="num">05 / What This Doesn't Tell You</span>
+<h2>Where to get out. Which is most of the trade.</h2>
+<p>"Kept going" here means one specific thing: the stock closed higher than it opened. That's a single strategy &mdash; buy at the open, sell at the bell, never flinch. It says nothing about how far it ran, when the best moment to leave was, or how much pain you'd sit through in between.</p>
+<p>Measuring that needs minute-by-minute prices, and brokerages only keep about three weeks of those. You can't go back and get 2023. So that half of the question isn't answered here, and no amount of cleverness with the data I have will answer it. It has to be collected going forward, one day at a time.</p>
+<p>Two smaller cautions. These stocks close lower than they open more often than not, on ordinary days too &mdash; so the numbers are a gradient to read against each industry's own normal, not a promise. And the AI group's quiet-day floor has been drifting upward year over year, meaning that end of the pattern is fading in that industry even as biotech's holds steady.</p>
+</div></section>
+
+<section><div class="wrap">
+<span class="num">06 / Open Threads</span>
+<h2>What would make this real</h2>
+<ul class="threads">
+<li><b>Collect the exits</b><span>Save the minute-by-minute prices on live jump days as they occur. Thirty or forty is enough to start asking where to sell, instead of assuming you hold to the close.</span></li>
+<li><b>Prune the universe</b><span>A handful of companies produced most of the frozen-price rows. If a stock can't reliably be traded, an alert on it isn't worth receiving.</span></li>
+<li><b>Test a different mood</b><span>Market mood was measured on a broad biotech fund. A crowd-behavior signal might respond to something more specific &mdash; how many small stocks are jumping on the same day, for instance.</span></li>
+</ul>
+</div></section>
+
+<section><div class="wrap">
+<span class="num">Glossary</span>
+<h2>Every term I used, in plain words</h2>
+<dl class="glossary">
+<div class="gterm"><dt>Gap</dt><dd>The distance between where a stock closed yesterday and where it opened today. Usually caused by overnight news.</dd></div>
+<div class="gterm"><dt>Relative volume</dt><dd>How busy a day was compared to that stock's own recent average. Twice as many shares changing hands as usual is "2x."</dd></div>
+<div class="gterm"><dt>Confidence interval</dt><dd>The wiggle room around a measurement. Fewer observations means a wider range and less certainty.</dd></div>
+<div class="gterm"><dt>Hidden Markov model</dt><dd>A method that finds hidden stretches in data &mdash; calm periods and wild periods &mdash; without being told where they are.</dd></div>
+<div class="gterm"><dt>Lookahead</dt><dd>Accidentally using tomorrow's information to explain today. The most common way a market study fools its author.</dd></div>
+<div class="gterm"><dt>Statistical power</dt><dd>How big an effect a test could have detected. Without it, "we found nothing" and "we couldn't have seen anything" look identical.</dd></div>
+</dl>
+</div></section>
+
+<footer><div class="wrap">Nexus Lab Space &nbsp;&middot;&nbsp; Field Study 02 &nbsp;&middot;&nbsp; 2023-02-01 &ndash; 2026-07-22 &nbsp;&middot;&nbsp; 3083 jump days</div></footer>
+
+</div></body></html>
